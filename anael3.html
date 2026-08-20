@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#ff5fa2">
+
+<title>Pour Anaelle 💖</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    touch-action: pan-y;
+
+    font-family:
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    color: #33263b;
+
+    background: #f9eafa;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --pink: #ff5fa2;
+    --pink-light: #ff9bc6;
+
+    --purple: #8e72e8;
+    --purple-dark: #6249b9;
+
+    --yellow: #ffd85c;
+    --blue: #76c9ff;
+
+    --dark: #302337;
+
+    --white: #ffffff;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255,255,255,.95),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 80% 75%,
+            rgba(255,190,225,.7),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ffe8f3,
+            #eee4ff,
+            #e1f3ff
+        );
+}
+
+.background::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.5) 1px,
+            transparent 1px
+        );
+
+    background-size: 28px 28px;
+
+    opacity: .35;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   BULLES
+========================================================= */
+
+.bubble {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.45);
+
+    animation:
+        bubbleFloat 8s ease-in-out infinite;
+}
+
+.bubble:nth-child(1) {
+
+    width: 80px;
+    height: 80px;
+
+    left: -20px;
+    top: 20%;
+}
+
+.bubble:nth-child(2) {
+
+    width: 45px;
+    height: 45px;
+
+    right: 8%;
+    top: 12%;
+
+    animation-delay: 1s;
+}
+
+.bubble:nth-child(3) {
+
+    width: 110px;
+    height: 110px;
+
+    right: -30px;
+    bottom: 10%;
+
+    animation-delay: 2s;
+}
+
+@keyframes bubbleFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50% {
+
+        transform:
+            translateY(-20px)
+            scale(1.05);
+    }
+}
+
+
+/* =========================================================
+   SCÈNES
+========================================================= */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding:
+        30px 18px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior-y: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(142,114,232,.3)
+        transparent;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translateY(30px)
+        scale(.97);
+
+    transition:
+
+        opacity .55s ease,
+
+        transform
+        .7s cubic-bezier(.2,.8,.2,1),
+
+        visibility
+        0s linear .7s;
+
+    z-index: 10;
+}
+
+
+/* =========================================================
+   BARRE DE SCROLL
+========================================================= */
+
+.screen::-webkit-scrollbar {
+
+    width: 5px;
+}
+
+.screen::-webkit-scrollbar-track {
+
+    background: transparent;
+}
+
+.screen::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(142,114,232,.25);
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   ÉCRAN ACTIF
+========================================================= */
+
+.screen.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    transition:
+
+        opacity .55s ease,
+
+        transform
+        .7s cubic-bezier(.2,.8,.2,1),
+
+        visibility
+        0s linear 0s;
+}
+
+
+/* =========================================================
+   CONTENU
+========================================================= */
+
+.content {
+
+    width: min(92%, 520px);
+
+    margin:
+        auto 0;
+
+    padding:
+        15px 0 60px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro-emoji {
+
+    font-size: 65px;
+
+    animation:
+        giftBounce
+        1.8s
+        ease-in-out
+        infinite;
+}
+
+@keyframes giftBounce {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-13px)
+            rotate(4deg);
+    }
+}
+
+.intro h1 {
+
+    margin-top: 15px;
+
+    font-size:
+        clamp(31px, 9vw, 53px);
+
+    font-weight: 900;
+
+    color:
+        var(--pink);
+
+    line-height: 1;
+}
+
+.intro-sub {
+
+    margin-top: 18px;
+
+    font-size: 16px;
+
+    line-height: 1.65;
+}
+
+.warning {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding:
+        11px 17px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.75);
+
+    box-shadow:
+        0 12px 35px
+        rgba(110,70,130,.12);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BOUTONS
+========================================================= */
+
+.main-button {
+
+    position: relative;
+
+    z-index: 30;
+
+    border: none;
+
+    margin-top: 24px;
+
+    margin-bottom: 15px;
+
+    padding:
+        15px 25px;
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--pink),
+            var(--purple)
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+    box-shadow:
+
+        0 12px 28px
+        rgba(170,70,145,.22);
+
+    transition:
+
+        transform .18s,
+
+        box-shadow .18s;
+}
+
+.main-button:active {
+
+    transform:
+        scale(.94);
+
+    box-shadow:
+
+        0 6px 15px
+        rgba(170,70,145,.2);
+}
+
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+.terminal {
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background:
+        #292231;
+
+    box-shadow:
+
+        0 25px 70px
+        rgba(45,30,55,.3);
+
+    text-align: left;
+}
+
+.terminal-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        13px 15px;
+
+    background:
+        #211b29;
+}
+
+.dot {
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+.red {
+    background: #ff6b7d;
+}
+
+.yellow {
+    background: #ffd75c;
+}
+
+.green {
+    background: #68dc9b;
+}
+
+.terminal-title {
+
+    margin-left: 8px;
+
+    color: #aaa1b5;
+
+    font-size: 11px;
+}
+
+.terminal-body {
+
+    padding: 23px;
+
+    color: #f7edf9;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.terminal-highlight {
+
+    color:
+        #ff82b7;
+}
+
+.cursor {
+
+    display: inline-block;
+
+    width: 7px;
+    height: 14px;
+
+    background:
+        #ff82b7;
+
+    vertical-align: middle;
+
+    animation:
+        blink .8s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   DIAGNOSTIC
+========================================================= */
+
+.diagnostic-title {
+
+    font-size: 31px;
+
+    font-weight: 900;
+
+    color:
+        var(--purple-dark);
+}
+
+.diagnostic-sub {
+
+    margin-top: 9px;
+
+    color: #665873;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.stats {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+    margin-top: 25px;
+
+    padding-bottom: 5px;
+}
+
+.stat {
+
+    padding: 14px;
+
+    border-radius: 17px;
+
+    background:
+        rgba(255,255,255,.8);
+
+    box-shadow:
+
+        0 8px 25px
+        rgba(100,70,130,.09);
+
+    text-align: left;
+}
+
+.stat-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.progress {
+
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        #eee6f5;
+}
+
+.progress-bar {
+
+    width: 0;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--pink),
+            var(--purple)
+        );
+
+    transition:
+
+        width
+        1.3s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.stat-result {
+
+    margin-top: 7px;
+
+    text-align: right;
+
+    font-size: 12px;
+
+    color:
+        var(--pink);
+}
+
+
+/* =========================================================
+   RÉSULTAT
+========================================================= */
+
+.result-emoji {
+
+    font-size: 70px;
+
+    animation:
+
+        resultBounce
+        1s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+@keyframes resultBounce {
+
+    from {
+
+        transform:
+            rotate(-5deg)
+            scale(1);
+    }
+
+    to {
+
+        transform:
+            rotate(5deg)
+            scale(1.08);
+    }
+}
+
+.result h2 {
+
+    margin-top: 10px;
+
+    font-size:
+        clamp(28px, 8vw, 45px);
+
+    color:
+        var(--pink);
+
+    line-height: 1.05;
+}
+
+.result-card {
+
+    margin-top: 20px;
+
+    padding: 22px;
+
+    background:
+        rgba(255,255,255,.86);
+
+    border-radius: 25px;
+
+    line-height: 1.65;
+
+    font-size: 15px;
+
+    box-shadow:
+
+        0 20px 55px
+        rgba(120,80,140,.14);
+}
+
+
+/* =========================================================
+   SOUVENIRS
+========================================================= */
+
+.memories-title {
+
+    font-size: 30px;
+
+    color:
+        var(--pink);
+
+    font-weight: 900;
+}
+
+.memories-sub {
+
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    color:
+        #695b70;
+}
+
+.memory-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.memory {
+
+    height: 145px;
+
+    perspective: 900px;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+.memory-inner {
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transition:
+        transform .7s
+        cubic-bezier(.2,.8,.2,1);
+
+    transform-style:
+        preserve-3d;
+}
+
+.memory.flipped
+.memory-inner {
+
+    transform:
+        rotateY(180deg);
+}
+
+.memory-front,
+.memory-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px;
+
+    border-radius: 22px;
+
+    backface-visibility:
+        hidden;
+}
+
+.memory-front {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #ff9fc6,
+            #b193f2
+        );
+
+    color: white;
+
+    font-size: 42px;
+
+    box-shadow:
+
+        0 12px 30px
+        rgba(130,80,150,.15);
+}
+
+.memory-back {
+
+    transform:
+        rotateY(180deg);
+
+    background:
+        white;
+
+    color:
+        #4d4054;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    box-shadow:
+
+        0 12px 30px
+        rgba(130,80,150,.12);
+}
+
+
+/* =========================================================
+   MOMENT ÉMOTION
+========================================================= */
+
+.emotion {
+
+    color:
+        #4d3b52;
+}
+
+.emotion-emoji {
+
+    font-size: 55px;
+}
+
+.emotion h2 {
+
+    margin-top: 15px;
+
+    font-size: 30px;
+
+    color:
+        var(--purple-dark);
+}
+
+.emotion p {
+
+    margin-top: 20px;
+
+    padding: 23px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.82);
+
+    line-height: 1.75;
+
+    font-size: 15px;
+
+    box-shadow:
+
+        0 18px 50px
+        rgba(100,70,130,.12);
+}
+
+.emotion-signature {
+
+    margin-top: 18px;
+
+    color:
+        var(--pink);
+
+    font-size: 17px;
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final {
+
+    text-align: center;
+}
+
+.final-small {
+
+    font-size: 18px;
+
+    color:
+        #715f78;
+}
+
+.final h1 {
+
+    margin-top: 10px;
+
+    font-size:
+        clamp(42px, 12vw, 75px);
+
+    line-height: .95;
+
+    color:
+        var(--pink);
+
+    text-shadow:
+
+        4px 4px 0 white,
+
+        0 12px 35px
+        rgba(230,70,140,.2);
+
+    animation:
+
+        finalPulse
+        1.3s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+@keyframes finalPulse {
+
+    from {
+
+        transform:
+            scale(1)
+            rotate(-1deg);
+    }
+
+    to {
+
+        transform:
+            scale(1.05)
+            rotate(1deg);
+    }
+}
+
+.final-message {
+
+    margin-top: 18px;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+.final-signature {
+
+    margin-top: 20px;
+
+    font-size: 18px;
+
+    color:
+        var(--purple-dark);
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   GÂTEAU
+========================================================= */
+
+.cake {
+
+    position: relative;
+
+    width: 170px;
+    height: 120px;
+
+    margin:
+        23px auto 0;
+}
+
+.cake-body {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 170px;
+    height: 65px;
+
+    border-radius:
+        15px 15px 20px 20px;
+
+    background:
+
+        linear-gradient(
+            #ff91bb,
+            #ff63a3
+        );
+
+    box-shadow:
+
+        inset 0 -10px
+        rgba(190,50,110,.1),
+
+        0 15px 35px
+        rgba(220,80,150,.2);
+}
+
+.cake-cream {
+
+    position: absolute;
+
+    left: 10px;
+
+    bottom: 49px;
+
+    width: 150px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background:
+        white;
+
+    box-shadow:
+        0 5px #f5c9dc;
+}
+
+.candle {
+
+    position: absolute;
+
+    bottom: 75px;
+
+    width: 11px;
+    height: 32px;
+
+    border-radius: 5px;
+
+    background:
+        var(--purple);
+}
+
+.candle.one {
+    left: 48px;
+}
+
+.candle.two {
+    left: 80px;
+}
+
+.candle.three {
+    left: 112px;
+}
+
+.flame {
+
+    position: absolute;
+
+    width: 12px;
+    height: 17px;
+
+    left: 50%;
+    top: -15px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        50%;
+
+    background:
+        #ffd34d;
+
+    box-shadow:
+        0 0 15px #ffd34d;
+
+    animation:
+        flameMove
+        .65s
+        infinite
+        alternate;
+}
+
+@keyframes flameMove {
+
+    from {
+
+        transform:
+            translateX(-50%)
+            scale(.8);
+    }
+
+    to {
+
+        transform:
+            translateX(-50%)
+            scale(1.15);
+    }
+}
+
+
+/* =========================================================
+   PARTICULES
+========================================================= */
+
+.heart {
+
+    position: fixed;
+
+    bottom: -40px;
+
+    z-index: 80;
+
+    pointer-events: none;
+
+    animation:
+        heartFloat
+        linear
+        forwards;
+}
+
+@keyframes heartFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            scale(.7)
+            rotate(0);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(-115vh)
+            scale(1.3)
+            rotate(25deg);
+
+        opacity: 0;
+    }
+}
+
+.confetti {
+
+    position: fixed;
+
+    top: -20px;
+
+    z-index: 90;
+
+    width: 8px;
+    height: 14px;
+
+    pointer-events: none;
+
+    animation:
+        confettiFall
+        linear
+        forwards;
+}
+
+@keyframes confettiFall {
+
+    from {
+
+        transform:
+            translateY(-30px)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(900deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   FEUX D'ARTIFICE
+========================================================= */
+
+.fireworks {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .screen {
+
+        padding:
+            20px 14px 30px;
+
+    }
+
+    .content {
+
+        width: 94%;
+
+        padding-bottom: 65px;
+    }
+
+    .terminal-body {
+
+        font-size: 11px;
+
+        padding: 18px;
+    }
+
+    .stat {
+
+        padding: 11px;
+    }
+
+    .stat-header {
+
+        font-size: 12px;
+    }
+
+    .stat-result {
+
+        font-size: 11px;
+    }
+
+    .memory {
+
+        height: 125px;
+    }
+
+    .memory-front {
+
+        font-size: 34px;
+    }
+
+    .memory-back {
+
+        font-size: 11px;
+    }
+
+    .emotion p {
+
+        font-size: 14px;
+    }
+
+    .final-message {
+
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================================
+   TRÈS PETITS ÉCRANS
+========================================================= */
+
+@media (max-height: 650px) {
+
+    .screen {
+
+        padding-top: 15px;
+    }
+
+    .content {
+
+        padding-top: 5px;
+        padding-bottom: 80px;
+    }
+
+    .intro-emoji {
+
+        font-size: 48px;
+    }
+
+    .intro h1 {
+
+        font-size: 34px;
+    }
+
+    .stats {
+
+        margin-top: 15px;
+        gap: 9px;
+    }
+
+    .stat {
+
+        padding: 10px;
+    }
+
+    .main-button {
+
+        margin-top: 17px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="background">
+
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ÉCRAN 1 — INTRO
+    ====================================================== -->
+
+    <section
+        class="screen active"
+        id="screen1">
+
+        <div class="content intro">
+
+            <div class="intro-emoji">
+                🎁
+            </div>
+
+            <h1>
+                Anaelle… 👀
+            </h1>
+
+            <p class="intro-sub">
+
+                J’ai préparé quelque chose
+                spécialement pour toi.
+
+                <br><br>
+
+                Mais avant de continuer…
+
+            </p>
+
+            <div class="warning">
+
+                🚨 Risque élevé de sourire 😂
+
+            </div>
+
+            <br>
+
+            <button
+                class="main-button"
+                onclick="goTo(2)">
+
+                Je suis prête 😌
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 2 — ALERTE
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen2">
+
+        <div class="content">
+
+            <div class="terminal">
+
+                <div class="terminal-top">
+
+                    <span class="dot red"></span>
+
+                    <span class="dot yellow"></span>
+
+                    <span class="dot green"></span>
+
+                    <span class="terminal-title">
+                        birthday_system.exe
+                    </span>
+
+                </div>
+
+
+                <div class="terminal-body">
+
+                    <div>
+                        > Initialisation...
+                    </div>
+
+                    <div>
+                        > Recherche de la personne concernée...
+                    </div>
+
+                    <div>
+
+                        > Sujet trouvé :
+
+                        <span class="terminal-highlight">
+                            ANAELLE
+                        </span>
+
+                    </div>
+
+                    <div>
+                        > Analyse de la situation...
+                    </div>
+
+                    <div>
+                        > Anniversaire détecté 🎂
+                    </div>
+
+                    <div>
+
+                        > Niveau de danger :
+
+                        <span class="terminal-highlight">
+                            MAXIMUM 😂
+                        </span>
+
+                    </div>
+
+                    <div>
+                        > Pourquoi ?
+                    </div>
+
+                    <div>
+                        > Elle vient officiellement
+                        de prendre une année.
+                    </div>
+
+                    <div>
+                        > Mais elle reste beaucoup trop
+                        jeune pour être considérée comme vieille.
+                    </div>
+
+                    <div>
+
+                        > Conclusion :
+
+                        <span class="terminal-highlight">
+                            ON CONTINUE.
+                        </span>
+
+                        <span class="cursor"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="goTo(3)">
+
+                Lancer le diagnostic 🔍
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 3 — DIAGNOSTIC
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen3">
+
+        <div class="content">
+
+            <h2 class="diagnostic-title">
+                Analyse d’Anaelle 🧪
+            </h2>
+
+            <p class="diagnostic-sub">
+
+                Les résultats peuvent être légèrement
+                exagérés.
+
+                <br>
+
+                Enfin… peut-être. 😂
+
+            </p>
+
+
+            <div class="stats">
+
+
+                <!-- STAT 1 -->
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span>
+                            😂 Capacité à faire rire
+                        </span>
+
+                        <span>
+                            98%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            data-width="98">
+                        </div>
+
+                    </div>
+
+                    <div class="stat-result">
+                        Niveau : dangereux
+                    </div>
+
+                </div>
+
+
+                <!-- STAT 2 -->
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span>
+                            ❤️ Gentillesse
+                        </span>
+
+                        <span>
+                            100%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            data-width="100">
+                        </div>
+
+                    </div>
+
+                    <div class="stat-result">
+                        Niveau : beaucoup trop gentille
+                    </div>
+
+                </div>
+
+
+                <!-- STAT 3 -->
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span>
+                            🫶 Attention aux autres
+                        </span>
+
+                        <span>
+                            99%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            data-width="99">
+                        </div>
+
+                    </div>
+
+                    <div class="stat-result">
+                        Niveau : exceptionnel
+                    </div>
+
+                </div>
+
+
+                <!-- STAT 4 -->
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span>
+                            😭 Faire s’attacher les gens
+                        </span>
+
+                        <span>
+                            105%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            data-width="100">
+                        </div>
+
+                    </div>
+
+                    <div class="stat-result">
+
+                        ⚠️ Valeur dépassant les limites
+
+                    </div>
+
+                </div>
+
+
+                <!-- STAT 5 -->
+
+                <div class="stat">
+
+                    <div class="stat-header">
+
+                        <span>
+                            👵 Niveau de vieillesse
+                        </span>
+
+                        <span>
+                            2%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            data-width="2">
+                        </div>
+
+                    </div>
+
+                    <div class="stat-result">
+                        RAS 😂
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="goTo(4)">
+
+                Voir le résultat 👀
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 4 — RÉSULTAT
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen4">
+
+        <div class="content result">
+
+            <div class="result-emoji">
+                🥹
+            </div>
+
+            <h2>
+                Diagnostic terminé.
+            </h2>
+
+            <div class="result-card">
+
+                <strong>
+                    Résultat officiel :
+                </strong>
+
+                <br><br>
+
+                Anaelle est officiellement
+                une personne
+                <strong>
+                    drôle, gentille,
+                    attentionnée
+                </strong>
+                et beaucoup trop attachante. ❤️
+
+                <br><br>
+
+                Après analyse approfondie,
+                l’équipe scientifique recommande
+                une seule chose :
+
+                <br><br>
+
+                <strong>
+                    🎂 FÊTER SON ANNIVERSAIRE
+                    IMMÉDIATEMENT. 🎉
+                </strong>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="goTo(5)">
+
+                Voir les souvenirs 📸
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 5 — SOUVENIRS
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen5">
+
+        <div class="content">
+
+            <h2 class="memories-title">
+                Petite pause souvenirs 📸
+            </h2>
+
+            <p class="memories-sub">
+
+                Clique sur les cartes… 👀
+
+            </p>
+
+
+            <div class="memory-grid">
+
+
+                <div
+                    class="memory"
+                    onclick="
+                        this.classList.toggle('flipped')
+                    ">
+
+                    <div class="memory-inner">
+
+                        <div class="memory-front">
+                            😂
+                        </div>
+
+                        <div class="memory-back">
+
+                            Il fallait bien une carte
+                            pour représenter toutes
+                            les fois où tu nous as fait rire.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="memory"
+                    onclick="
+                        this.classList.toggle('flipped')
+                    ">
+
+                    <div class="memory-inner">
+
+                        <div class="memory-front">
+                            ❤️
+                        </div>
+
+                        <div class="memory-back">
+
+                            Parce que derrière
+                            toutes les blagues,
+                            il y a surtout une personne
+                            avec un grand cœur.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="memory"
+                    onclick="
+                        this.classList.toggle('flipped')
+                    ">
+
+                    <div class="memory-inner">
+
+                        <div class="memory-front">
+                            🫶
+                        </div>
+
+                        <div class="memory-back">
+
+                            Ta façon de faire attention
+                            aux autres est l’une des choses
+                            qui te rendent spéciale.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="memory"
+                    onclick="
+                        this.classList.toggle('flipped')
+                    ">
+
+                    <div class="memory-inner">
+
+                        <div class="memory-front">
+                            🥹
+                        </div>
+
+                        <div class="memory-back">
+
+                            Et certaines personnes
+                            deviennent simplement
+                            importantes sans qu’on
+                            s’en rende compte.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="goTo(6)">
+
+                Bon… un petit moment sérieux ❤️
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 6 — MESSAGE
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen6">
+
+        <div class="content emotion">
+
+            <div class="emotion-emoji">
+                🥹❤️
+            </div>
+
+            <h2>
+                Maintenant, sans blague.
+            </h2>
+
+
+            <p>
+
+                Je voulais simplement te dire
+                que tu es une personne que
+                j’apprécie énormément.
+
+                <br><br>
+
+                Ta gentillesse, ton attention
+                envers les autres et cette façon
+                que tu as de rendre les moments
+                plus amusants font vraiment de toi
+                quelqu’un de spécial.
+
+                <br><br>
+
+                Alors pour cette nouvelle année,
+                je te souhaite sincèrement
+                beaucoup de bonheur,
+                de réussite, de beaux souvenirs
+                et énormément de raisons de sourire.
+
+                <br><br>
+
+                Profite de ta journée.
+                Tu la mérites. ❤️
+
+            </p>
+
+
+            <div class="emotion-signature">
+
+                SIPOUEH le petit fou 😅
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="goTo(7)">
+
+                Et maintenant… 🎂
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ÉCRAN 7 — FINAL
+    ====================================================== -->
+
+    <section
+        class="screen"
+        id="screen7">
+
+        <div class="content final">
+
+            <div class="final-small">
+                Prête ?
+            </div>
+
+            <h1>
+
+                JOYEUX<br>
+                ANNIVERSAIRE<br>
+                ANAELLE 🎉
+
+            </h1>
+
+
+            <!-- GÂTEAU -->
+
+            <div class="cake">
+
+                <div class="cake-body"></div>
+
+                <div class="cake-cream"></div>
+
+
+                <div class="candle one">
+
+                    <div class="flame"></div>
+
+                </div>
+
+
+                <div class="candle two">
+
+                    <div class="flame"></div>
+
+                </div>
+
+
+                <div class="candle three">
+
+                    <div class="flame"></div>
+
+                </div>
+
+            </div>
+
+
+            <p class="final-message">
+
+                🎂 Une année de plus.
+
+                <br>
+
+                ❤️ Une personne toujours aussi géniale.
+
+                <br>
+
+                😂 Et toujours aussi dangereuse
+                pour les zygomatiques.
+
+            </p>
+
+
+            <div class="final-signature">
+
+                Profite bien de ta journée,
+                vieille 😂❤️
+
+                <br><br>
+
+                SIPOUEH 🐎
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+let currentScreen = 1;
+
+
+/* =========================================================
+   CHANGEMENT D'ÉCRAN
+========================================================= */
+
+function goTo(number) {
+
+    const current =
+        document.getElementById(
+            "screen" + currentScreen
+        );
+
+    const next =
+        document.getElementById(
+            "screen" + number
+        );
+
+
+    if (!next) {
+        return;
+    }
+
+
+    current.classList.remove("active");
+
+
+    /*
+       On remet le scroll du nouvel écran
+       tout en haut.
+    */
+
+    next.scrollTop = 0;
+
+
+    setTimeout(() => {
+
+        next.classList.add("active");
+
+    }, 120);
+
+
+    currentScreen = number;
+
+
+    /* =====================================================
+       DIAGNOSTIC
+    ====================================================== */
+
+    if (number === 3) {
+
+        setTimeout(() => {
+
+            const bars =
+                next.querySelectorAll(
+                    ".progress-bar"
+                );
+
+
+            bars.forEach(bar => {
+
+                bar.style.width =
+                    bar.dataset.width + "%";
+
+            });
+
+        }, 350);
+    }
+
+
+    /* =====================================================
+       FINAL
+    ====================================================== */
+
+    if (number === 7) {
+
+        setTimeout(() => {
+
+            launchConfetti(130);
+
+            createHearts(45);
+
+            fireworks();
+
+        }, 350);
+    }
+
+
+    /*
+       Petit effet de cœurs pendant
+       les transitions.
+    */
+
+    createHearts(3);
+}
+
+
+/* =========================================================
+   CONFETTIS
+========================================================= */
+
+function launchConfetti(amount) {
+
+    const colors = [
+
+        "#ff5fa2",
+        "#ff9bc6",
+        "#8e72e8",
+        "#ffd85c",
+        "#76c9ff",
+        "#ffffff"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+        const piece =
+            document.createElement(
+                "div"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random()
+                    * colors.length
+                )
+            ];
+
+
+        piece.style.animationDuration =
+            (
+                2.2
+                +
+                Math.random() * 3.5
+            )
+            + "s";
+
+
+        piece.style.animationDelay =
+            Math.random() * 1.2
+            + "s";
+
+
+        piece.style.width =
+            (
+                5
+                +
+                Math.random() * 6
+            )
+            + "px";
+
+
+        piece.style.height =
+            (
+                8
+                +
+                Math.random() * 10
+            )
+            + "px";
+
+
+        document.body.appendChild(
+            piece
+        );
+
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 6500);
+    }
+}
+
+
+/* =========================================================
+   CŒURS
+========================================================= */
+
+function createHearts(amount) {
+
+    const emojis = [
+
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "💞",
+        "✨"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < amount;
+        i++
+    ) {
+
+        const heart =
+            document.createElement(
+                "div"
+            );
+
+
+        heart.className =
+            "heart";
+
+
+        heart.textContent =
+            emojis[
+                Math.floor(
+                    Math.random()
+                    * emojis.length
+                )
+            ];
+
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+
+        heart.style.fontSize =
+            (
+                14
+                +
+                Math.random() * 25
+            )
+            + "px";
+
+
+        heart.style.animationDuration =
+            (
+                4
+                +
+                Math.random() * 4
+            )
+            + "s";
+
+
+        heart.style.animationDelay =
+            Math.random() * 1.5
+            + "s";
+
+
+        document.body.appendChild(
+            heart
+        );
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 8500);
+    }
+}
+
+
+/* =========================================================
+   FEUX D'ARTIFICE
+========================================================= */
+
+function fireworks() {
+
+    const container =
+        document.createElement(
+            "div"
+        );
+
+
+    container.className =
+        "fireworks";
+
+
+    document.body.appendChild(
+        container
+    );
+
+
+    const colors = [
+
+        "#ff5fa2",
+        "#ffd85c",
+        "#8e72e8",
+        "#ffffff",
+        "#76c9ff"
+
+    ];
+
+
+    for (
+        let burst = 0;
+        burst < 9;
+        burst++
+    ) {
+
+        setTimeout(() => {
+
+            const x =
+                10
+                +
+                Math.random() * 80;
+
+
+            const y =
+                10
+                +
+                Math.random() * 60;
+
+
+            for (
+                let i = 0;
+                i < 20;
+                i++
+            ) {
+
+                const spark =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                spark.style.position =
+                    "absolute";
+
+
+                spark.style.left =
+                    x + "%";
+
+
+                spark.style.top =
+                    y + "%";
+
+
+                spark.style.width =
+                    "5px";
+
+
+                spark.style.height =
+                    "5px";
+
+
+                spark.style.borderRadius =
+                    "50%";
+
+
+                spark.style.background =
+                    colors[
+                        Math.floor(
+                            Math.random()
+                            * colors.length
+                        )
+                    ];
+
+
+                const angle =
+                    (
+                        Math.PI * 2 / 20
+                    )
+                    * i;
+
+
+                const distance =
+                    40
+                    +
+                    Math.random() * 80;
+
+
+                spark.animate(
+
+                    [
+
+                        {
+                            transform:
+                                "translate(0,0) scale(1)",
+
+                            opacity: 1
+                        },
+
+                        {
+                            transform:
+                                `translate(
+                                    ${Math.cos(angle) * distance}px,
+                                    ${Math.sin(angle) * distance}px
+                                )
+                                scale(0)`,
+
+                            opacity: 0
+                        }
+
+                    ],
+
+                    {
+
+                        duration:
+                            900
+                            +
+                            Math.random() * 500,
+
+                        easing:
+                            "cubic-bezier(.2,.8,.2,1)"
+
+                    }
+
+                );
+
+
+                container.appendChild(
+                    spark
+                );
+            }
+
+        }, burst * 450);
+    }
+
+
+    setTimeout(() => {
+
+        container.remove();
+
+    }, 6500);
+}
+
+
+/* =========================================================
+   CŒURS AUTOMATIQUES SUR LE FINAL
+========================================================= */
+
+setInterval(() => {
+
+    if (
+        currentScreen === 7
+    ) {
+
+        createHearts(2);
+
+    }
+
+}, 1600);
+
+
+/* =========================================================
+   PETIT EFFET AU CLIC
+========================================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target.closest(
+                ".main-button"
+            )
+        ) {
+
+            createHearts(4);
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
